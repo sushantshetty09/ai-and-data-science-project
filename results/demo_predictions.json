@@ -1,0 +1,194 @@
+{
+  "no_demo_flags_expected": {
+    "models": {
+      "naive_bayes": {
+        "predicted_historical_label": "Y",
+        "probability_Y": 0.9835462671393058
+      },
+      "decision_tree": {
+        "predicted_historical_label": "Y",
+        "probability_Y": 0.5618788005871256,
+        "decision_path": [
+          {
+            "transformed_feature": "numeric__Credit_History",
+            "value": 0.40776314675063646,
+            "operator": ">",
+            "threshold": -1.0223204344511032
+          },
+          {
+            "transformed_feature": "numeric__Amount_to_Income",
+            "value": -1.5267109631557125,
+            "operator": "<=",
+            "threshold": 1.5994473695755005
+          },
+          {
+            "transformed_feature": "numeric__Applicant_Income",
+            "value": 0.35454474280213805,
+            "operator": ">",
+            "threshold": -0.28836359083652496
+          }
+        ]
+      }
+    },
+    "predicted_historical_label": "Y",
+    "predicted_eligibility": "Approved",
+    "utility": {
+      "approved": 0.7727125338632157,
+      "not_approved": 0.2272874661367843
+    },
+    "review_risk": "Low",
+    "demo_outcome": "No demo review flags",
+    "amount_to_income": 0.01,
+    "high_ratio_cutoff": 0.028049618751213354,
+    "rule_trace": [
+      {
+        "rule": "R1",
+        "triggered": false,
+        "condition": "Credit_History is coded 0"
+      },
+      {
+        "rule": "R2",
+        "triggered": false,
+        "condition": "Amount-to-income ratio reaches the training 75th percentile"
+      },
+      {
+        "rule": "R3",
+        "triggered": false,
+        "condition": "Combined approval utility is below 0.50"
+      },
+      {
+        "rule": "R4",
+        "triggered": false,
+        "condition": "Model approval scores are on opposite sides of the 0.50 cutoff"
+      }
+    ]
+  },
+  "credit_history_flag": {
+    "models": {
+      "naive_bayes": {
+        "predicted_historical_label": "N",
+        "probability_Y": 5.417407285664503e-10
+      },
+      "decision_tree": {
+        "predicted_historical_label": "N",
+        "probability_Y": 0.0,
+        "decision_path": [
+          {
+            "transformed_feature": "numeric__Credit_History",
+            "value": -2.452404068314541,
+            "operator": "<=",
+            "threshold": -1.0223204344511032
+          },
+          {
+            "transformed_feature": "numeric__Amount_to_Income",
+            "value": -1.5267109631557125,
+            "operator": "<=",
+            "threshold": -0.5599344372749329
+          },
+          {
+            "transformed_feature": "numeric__Amount_to_Income",
+            "value": -1.5267109631557125,
+            "operator": "<=",
+            "threshold": -0.9855324327945709
+          }
+        ]
+      }
+    },
+    "predicted_historical_label": "N",
+    "predicted_eligibility": "Not Approved",
+    "utility": {
+      "approved": 2.7087036428322514e-10,
+      "not_approved": 0.9999999997291297
+    },
+    "review_risk": "High",
+    "demo_outcome": "Manual review",
+    "amount_to_income": 0.01,
+    "high_ratio_cutoff": 0.028049618751213354,
+    "rule_trace": [
+      {
+        "rule": "R1",
+        "triggered": true,
+        "condition": "Credit_History is coded 0"
+      },
+      {
+        "rule": "R2",
+        "triggered": false,
+        "condition": "Amount-to-income ratio reaches the training 75th percentile"
+      },
+      {
+        "rule": "R3",
+        "triggered": true,
+        "condition": "Combined approval utility is below 0.50"
+      },
+      {
+        "rule": "R4",
+        "triggered": false,
+        "condition": "Model approval scores are on opposite sides of the 0.50 cutoff"
+      }
+    ]
+  },
+  "high_ratio_flag": {
+    "models": {
+      "naive_bayes": {
+        "predicted_historical_label": "Y",
+        "probability_Y": 0.980551167097714
+      },
+      "decision_tree": {
+        "predicted_historical_label": "Y",
+        "probability_Y": 0.5618788005871256,
+        "decision_path": [
+          {
+            "transformed_feature": "numeric__Credit_History",
+            "value": 0.40776314675063646,
+            "operator": ">",
+            "threshold": -1.0223204344511032
+          },
+          {
+            "transformed_feature": "numeric__Amount_to_Income",
+            "value": 0.8171679648688681,
+            "operator": "<=",
+            "threshold": 1.5994473695755005
+          },
+          {
+            "transformed_feature": "numeric__Applicant_Income",
+            "value": 0.35454474280213805,
+            "operator": ">",
+            "threshold": -0.28836359083652496
+          }
+        ]
+      }
+    },
+    "predicted_historical_label": "Y",
+    "predicted_eligibility": "Approved",
+    "utility": {
+      "approved": 0.7712149838424198,
+      "not_approved": 0.22878501615758018
+    },
+    "review_risk": "Medium",
+    "demo_outcome": "Manual review",
+    "amount_to_income": 0.03,
+    "high_ratio_cutoff": 0.028049618751213354,
+    "rule_trace": [
+      {
+        "rule": "R1",
+        "triggered": false,
+        "condition": "Credit_History is coded 0"
+      },
+      {
+        "rule": "R2",
+        "triggered": true,
+        "condition": "Amount-to-income ratio reaches the training 75th percentile"
+      },
+      {
+        "rule": "R3",
+        "triggered": false,
+        "condition": "Combined approval utility is below 0.50"
+      },
+      {
+        "rule": "R4",
+        "triggered": false,
+        "condition": "Model approval scores are on opposite sides of the 0.50 cutoff"
+      }
+    ]
+  }
+}

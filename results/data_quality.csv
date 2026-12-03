@@ -1,0 +1,14 @@
+column,dtype,missing,distinct
+Customer_ID,int64,0,614
+Gender,object,0,2
+Married,object,0,2
+Dependents,int64,0,4
+Education,object,0,2
+Self_Employed,object,0,2
+Applicant_Income,int64,0,505
+Coapplicant_Income,float64,0,287
+Loan_Amount,int64,0,208
+Loan_Amount_Term,int64,0,10
+Credit_History,int64,0,2
+Property_Area,object,0,3
+Loan_Status,object,0,2

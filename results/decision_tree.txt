@@ -1,0 +1,22 @@
+|--- numeric__Credit_History <= -1.0223
+|   |--- numeric__Amount_to_Income <= -0.5599
+|   |   |--- numeric__Amount_to_Income <= -0.9855
+|   |   |   |--- class: 0
+|   |   |--- numeric__Amount_to_Income >  -0.9855
+|   |   |   |--- class: 0
+|   |--- numeric__Amount_to_Income >  -0.5599
+|   |   |--- numeric__Loan_Amount <= 0.2313
+|   |   |   |--- class: 0
+|   |   |--- numeric__Loan_Amount >  0.2313
+|   |   |   |--- class: 0
+|--- numeric__Credit_History >  -1.0223
+|   |--- numeric__Amount_to_Income <= 1.5994
+|   |   |--- numeric__Applicant_Income <= -0.2884
+|   |   |   |--- class: 1
+|   |   |--- numeric__Applicant_Income >  -0.2884
+|   |   |   |--- class: 1
+|   |--- numeric__Amount_to_Income >  1.5994
+|   |   |--- numeric__Coapplicant_Income <= -0.2110
+|   |   |   |--- class: 0
+|   |   |--- numeric__Coapplicant_Income >  -0.2110
+|   |   |   |--- class: 0

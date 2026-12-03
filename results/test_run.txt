@@ -1,0 +1,9 @@
+test_demo_workflow (test_review2.Review2Tests.test_demo_workflow) ... ok
+test_holdout_evidence_matches_metrics (test_review2.Review2Tests.test_holdout_evidence_matches_metrics) ... ok
+test_reject_invalid_facts (test_review2.Review2Tests.test_reject_invalid_facts) ... ok
+test_rule_boundaries (test_review2.Review2Tests.test_rule_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.058s
+
+OK
