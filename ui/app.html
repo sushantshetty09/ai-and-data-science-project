@@ -11,86 +11,101 @@
 <link rel="stylesheet" href="/styles.css">
 <style>
 header.top{background:var(--card);border-bottom:1px solid var(--line)}
-.page-head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:32px 0 26px;flex-wrap:wrap}
-.crumb{font-size:.86rem;color:var(--ink-soft);text-decoration:none;display:inline-flex;gap:6px;margin-bottom:14px}
+.shell{max-width:760px;margin:0 auto;padding:36px 0 72px}
+.crumb{font-size:.86rem;color:var(--ink-soft);text-decoration:none;display:inline-block;margin-bottom:14px}
 .crumb:hover{color:var(--ink)}
-h1{font:600 clamp(1.7rem,1.3rem + 1.4vw,2.2rem)/1.2 var(--sans);letter-spacing:-.02em;margin:0}
-.sub{color:var(--ink-soft);margin:6px 0 0;font-size:.95rem}
-.progress{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--ink-soft)}
-.progress span{display:flex;align-items:center;gap:8px}
-.progress i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.78rem;font-weight:600;
-  border:1.5px solid var(--line);background:var(--card);transition:all .3s var(--ease)}
-.progress span.done i{background:var(--brand);border-color:var(--brand);color:#fff}
-.progress hr{width:22px;border:0;border-top:1.5px solid var(--line);margin:0}
+h1{font:600 clamp(1.6rem,1.3rem + 1.2vw,2rem)/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--ink-soft);margin:0 0 26px;font-size:.95rem}
 
-.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:70px}
-form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:4px 28px 26px}
-section.group{padding:22px 0;border-bottom:1px solid var(--line-2)}
-section.group:last-of-type{border-bottom:0}
-.group-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.step{font:500 .78rem var(--mono);color:var(--muted)}
-h2{font:600 1rem var(--sans);margin:0}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg)}
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);list-style:none;margin:0;padding:0}
+.stepper li{padding:14px 18px;font-size:.86rem;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;gap:8px;align-items:center}
+.stepper li b{font:500 .76rem var(--mono)}
+.stepper li.active{color:var(--ink);border-bottom-color:var(--brand)}
+.stepper li.done{color:var(--brand-2)}
+.panel{padding:28px}
+.panel[hidden]{display:none}
+.panel h2{font:600 1.15rem var(--sans);margin:0 0 4px}
+.panel .desc{color:var(--ink-soft);font-size:.92rem;margin:0 0 24px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}
 .full{grid-column:1/-1}
 .field{min-width:0}
-.field>span{display:block;font-size:.86rem;font-weight:500;margin-bottom:7px}
-.hint{font-weight:400;color:var(--ink-soft)}
-.input{display:flex;align-items:center;border:1px solid #d5dbd8;border-radius:var(--radius);background:#fff;
-  transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
-.input:hover{border-color:#c9d0c8}
-.input:focus-within{border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(22,104,79,.12)}
-.input.invalid{border-color:var(--bad);box-shadow:0 0 0 4px rgba(179,65,46,.1)}
-.input input,.input select{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 1rem var(--sans);
-  color:var(--ink);padding:13px 14px;font-variant-numeric:tabular-nums;appearance:none}
-.input select{cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234a5e58' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
-.suffix{padding-right:14px;color:var(--ink-soft);font-size:.84rem;white-space:nowrap}
+.field>span,.seg legend{display:block;font-size:.87rem;font-weight:500;margin-bottom:7px;padding:0}
+.opt{font-weight:400;color:var(--muted);font-size:.8rem;margin-left:4px}
+.help{display:block;font-size:.8rem;color:var(--muted);margin-top:6px}
+.input{display:flex;align-items:center;border:1px solid #d5dbd8;border-radius:var(--radius);background:#fff;transition:border-color .15s,box-shadow .15s}
+.input:hover{border-color:#c4ccc8}
+.input:focus-within{border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(22,104,79,.14)}
+.input.invalid{border-color:var(--bad);box-shadow:0 0 0 3px rgba(179,65,46,.1)}
+.input input,.input select{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 1rem var(--sans);color:var(--ink);padding:12px 14px;appearance:none}
+.input select{cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2356635e' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.suffix,.prefix{color:var(--muted);font-size:.84rem;white-space:nowrap}
+.suffix{padding-right:14px}.prefix{padding-left:14px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0}
-.seg legend{font-size:.86rem;font-weight:500;margin-bottom:8px;padding:0}
+.seg legend{width:100%}
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
-.seg span{display:block;padding:8px 14px;border:1px solid var(--line);border-radius:6px;font-size:.92rem;font-weight:500;
-  background:#fff;transition:all .18s var(--ease);cursor:pointer}
-.seg label:hover span{border-color:#b9c4bc}
+.seg span{display:block;padding:8px 14px;border:1px solid #d5dbd8;border-radius:6px;font-size:.92rem;background:#fff;cursor:pointer;transition:background .15s,border-color .15s}
+.seg label:hover span{border-color:#b6c0bb}
 .seg input:checked+span{background:var(--brand);border-color:var(--brand);color:#fff}
 .seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
-.actions{display:flex;gap:12px;margin-top:10px}
-.actions .btn-primary{flex:1;padding:13px}
-.actions .btn-ghost{border-radius:var(--radius)}
-.btn[aria-busy=true]{opacity:.8;cursor:progress}
-.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
-.btn[aria-busy=true] .spinner{display:block}
-.error{color:var(--bad);font-size:.9rem;margin:12px 0 0;min-height:1.2em}
 
-aside{position:sticky;top:24px;background:var(--deep);color:#eef3ef;border-radius:var(--radius-lg);padding:28px}
+.review{display:grid;gap:14px}
+.review section{border:1px solid var(--line);border-radius:10px}
+.review header{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line-2);font-weight:500;font-size:.92rem}
+.review header button{background:none;border:0;color:var(--brand-2);font:500 .86rem var(--sans);cursor:pointer;padding:2px 4px}
+.review header button:hover{text-decoration:underline}
+.review dl{margin:0;padding:6px 16px 10px;display:grid;grid-template-columns:1fr auto;gap:0 16px}
+.review dt,.review dd{padding:6px 0;font-size:.9rem;margin:0}
+.review dt{color:var(--ink-soft)}
+.review dd{text-align:right;font-family:var(--mono);font-size:.86rem}
+
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px;border-top:1px solid var(--line);background:#fbfcfb;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.foot .count{font:500 .8rem var(--mono);color:var(--muted)}
+.foot .btns{display:flex;gap:10px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.error{color:var(--bad);font-size:.88rem;margin:18px 0 0;min-height:1.2em}
+
+.result{background:var(--deep);color:#eef3ef;border-radius:var(--radius-lg);overflow:hidden}
+.result[hidden]{display:none}
+.result-top{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;padding:32px}
 .label-sm{font:500 .78rem var(--mono);color:#9fb6ac;margin:0 0 6px}
-.empty{text-align:center;padding:30px 6px 10px}
-.empty svg{display:block;margin:6px auto 22px}
-.empty h3{font:600 1.1rem var(--sans);margin:0 0 6px}
-.empty p{color:#b9cbc3;margin:0 auto;max-width:290px;font-size:.95rem}
-.res[hidden],.empty[hidden]{display:none}
-.res{animation:rise .5s var(--ease)}
-.gauge{position:relative;width:220px;height:220px;margin:18px auto 20px}
+.gauge{position:relative;width:180px;height:180px}
 .gauge svg{transform:rotate(-90deg)}
-.gauge .meter{transition:stroke-dashoffset 1.1s var(--ease),stroke .3s}
+.gauge .meter{transition:stroke-dashoffset 1s var(--ease)}
 .gauge-val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.gauge-val strong{display:block;font:500 3rem/1 var(--mono);letter-spacing:-.04em}
-.gauge-val small{color:#9fb6ac;font-size:.8rem}
-.verdict{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 12px;padding:7px 14px;border-radius:6px;font-weight:500;width:max-content}
+.gauge-val strong{display:block;font:500 2.6rem/1 var(--mono);letter-spacing:-.04em}
+.gauge-val small{color:#9fb6ac;font-size:.76rem}
+.result h2{font:600 1.4rem var(--sans);margin:0 0 6px;letter-spacing:-.01em}
+.verdict{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:6px;font-weight:500;font-size:.92rem;margin-bottom:12px}
 .verdict.ok{background:rgba(95,211,160,.14);color:#7fe0b4}
 .verdict.no{background:rgba(255,138,115,.14);color:#ff9d88}
 .verdict i{width:6px;height:6px;border-radius:50%;background:currentColor}
-.summary{color:#b9cbc3;text-align:center;font-size:.94rem;margin:0 0 26px}
-.models{display:grid;gap:4px}
-.model{border-top:1px solid rgba(255,255,255,.1);padding:14px 0 2px}
-.model div:first-child{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:10px}
-.model b{font:500 .92rem var(--mono)}
-.bar{height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
-.bar>div{height:100%;width:0;border-radius:inherit;background:#7fe0b4;transition:width 1s var(--ease)}
-.note{font-size:.8rem;color:#8fa79c;margin:22px 0 0;line-height:1.5}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (max-width:920px){.grid{grid-template-columns:1fr}aside{position:static}.progress{display:none}}
-@media (max-width:560px){form{padding:4px 20px 22px}.fields{grid-template-columns:1fr}aside{padding:26px 22px}}
+.result-top p{color:#b9cbc3;margin:0;font-size:.94rem}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.1)}
+.result-grid>div{padding:22px 32px}
+.result-grid>div+div{border-left:1px solid rgba(255,255,255,.1)}
+.row{display:flex;justify-content:space-between;font-size:.9rem;padding:7px 0}
+.row b{font:500 .9rem var(--mono)}
+.row span{color:#b9cbc3}
+.bar{height:5px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:2px 0 8px}
+.bar>div{height:100%;width:0;background:#7fe0b4;border-radius:inherit;transition:width .9s var(--ease)}
+.muted-note{font-size:.8rem;color:#8fa79c;margin:6px 0 0}
+.result-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 32px;border-top:1px solid rgba(255,255,255,.1);font-size:.8rem;color:#8fa79c}
+.result-foot .btns{display:flex;gap:10px}
+.result .btn-ghost{background:transparent;color:#eef3ef;border-color:rgba(255,255,255,.25)}
+.result .btn-ghost:hover{border-color:rgba(255,255,255,.5)}
+.result .btn-primary{background:#eef3ef;color:var(--deep);border-color:#eef3ef}
+.result .btn-primary:hover{background:#fff}
+
+@media (max-width:640px){
+  .fields{grid-template-columns:1fr}
+  .stepper li{padding:12px 10px;font-size:.78rem;flex-direction:column;align-items:flex-start;gap:2px}
+  .panel{padding:22px 18px}.foot{padding:14px 18px}
+  .result-top{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 20px}
+  .result-grid{grid-template-columns:1fr}.result-grid>div{padding:18px 20px}.result-grid>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.1)}
+  .result-foot{padding:16px 20px}
+}
 </style>
 </head>
 <body>
@@ -103,206 +118,316 @@ aside{position:sticky;top:24px;background:var(--deep);color:#eef3ef;border-radiu
     <nav class="nav-links" aria-label="Main"><a href="/#method">Method</a><a href="/#performance">Performance</a></nav>
   </div>
 </header>
+
 <div class="wrap">
-  <main>
-    <div class="page-head">
+<main class="shell">
+  <a class="crumb" href="/">← Back to home</a>
+  <h1>New assessment</h1>
+  <p class="sub">Four short steps. Fields marked optional can be left blank.</p>
+
+  <form class="card" id="application" novalidate>
+    <ol class="stepper" aria-label="Progress">
+      <li data-step="0"><b>01</b>Applicant</li>
+      <li data-step="1"><b>02</b>Income</li>
+      <li data-step="2"><b>03</b>Loan</li>
+      <li data-step="3"><b>04</b>Review</li>
+    </ol>
+
+    <div class="panel" data-panel="0">
+      <h2>About the applicant</h2>
+      <p class="desc">Basic details about the main applicant and their household.</p>
+      <div class="fields">
+        <label class="field"><span>Full name<em class="opt">Optional</em></span>
+          <div class="input"><input name="Name" autocomplete="name" maxlength="80"></div></label>
+        <label class="field"><span>Phone<em class="opt">Optional</em></span>
+          <div class="input"><input name="Phone" type="tel" autocomplete="tel" maxlength="20"></div></label>
+        <fieldset class="seg full"><legend>Number of dependents</legend>
+          <label><input type="radio" name="Dependents" value="0" checked><span>None</span></label>
+          <label><input type="radio" name="Dependents" value="1"><span>1</span></label>
+          <label><input type="radio" name="Dependents" value="2"><span>2</span></label>
+          <label><input type="radio" name="Dependents" value="3"><span>3 or more</span></label>
+        </fieldset>
+        <fieldset class="seg full"><legend>Education</legend>
+          <label><input type="radio" name="Education" value="Graduate" checked><span>Graduate</span></label>
+          <label><input type="radio" name="Education" value="Not Graduate"><span>Not graduate</span></label>
+        </fieldset>
+        <fieldset class="seg full"><legend>Employment type</legend>
+          <label><input type="radio" name="Self_Employed" value="No" checked><span>Salaried</span></label>
+          <label><input type="radio" name="Self_Employed" value="Yes"><span>Self-employed</span></label>
+        </fieldset>
+        <fieldset class="seg full"><legend>Property area</legend>
+          <label><input type="radio" name="Property_Area" value="Urban" checked><span>Urban</span></label>
+          <label><input type="radio" name="Property_Area" value="Semiurban"><span>Semi-urban</span></label>
+          <label><input type="radio" name="Property_Area" value="Rural"><span>Rural</span></label>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="1" hidden>
+      <h2>Income</h2>
+      <p class="desc">Monthly income before deductions.</p>
+      <div class="fields">
+        <label class="field"><span>Applicant monthly income</span>
+          <div class="input"><input name="Applicant_Income" type="number" inputmode="decimal" min="0" step="any" placeholder="5000" data-required><span class="suffix">/ month</span></div></label>
+        <label class="field"><span>Co-applicant monthly income<em class="opt">Optional</em></span>
+          <div class="input"><input name="Coapplicant_Income" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><span class="suffix">/ month</span></div></label>
+        <label class="field full"><span>Existing monthly loan repayments<em class="opt">Optional</em></span>
+          <div class="input"><input name="Existing_EMI" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><span class="suffix">/ month</span></div>
+          <small class="help">Total of current EMIs on other loans or cards. Used for the affordability summary.</small></label>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="2" hidden>
+      <h2>Loan details</h2>
+      <p class="desc">What the applicant is asking for.</p>
+      <div class="fields">
+        <label class="field"><span>Loan purpose<em class="opt">Optional</em></span>
+          <div class="input"><select name="Purpose">
+            <option value="">Select</option><option>Home</option><option>Vehicle</option><option>Education</option>
+            <option>Personal</option><option>Business</option></select></div></label>
+        <label class="field"><span>Loan amount</span>
+          <div class="input"><input name="Loan_Amount" type="number" inputmode="decimal" min="1" step="any" placeholder="150" data-required><span class="suffix">thousand</span></div></label>
+        <label class="field"><span>Repayment term</span>
+          <div class="input"><select name="Loan_Amount_Term">
+            <option value="60">5 years</option><option value="120">10 years</option><option value="180">15 years</option>
+            <option value="240">20 years</option><option value="300">25 years</option><option value="360" selected>30 years</option>
+            <option value="480">40 years</option></select></div></label>
+        <label class="field"><span>Interest rate<em class="opt">Optional</em></span>
+          <div class="input"><input name="Interest_Rate" type="number" inputmode="decimal" min="0" max="40" step="any" placeholder="9.0"><span class="suffix">% per year</span></div></label>
+        <fieldset class="seg full"><legend>Does the applicant's credit history meet lending guidelines?</legend>
+          <label><input type="radio" name="Credit_History" value="1" checked><span>Yes</span></label>
+          <label><input type="radio" name="Credit_History" value="0"><span>No</span></label>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="3" hidden>
+      <h2>Review and submit</h2>
+      <p class="desc">Check the details before running the assessment.</p>
+      <div class="review" id="review"></div>
+    </div>
+
+    <p class="error panel" id="error" role="alert" style="padding-top:0;padding-bottom:0"></p>
+
+    <div class="foot">
+      <span class="count" id="count">Step 1 of 4</span>
+      <div class="btns">
+        <button class="btn btn-ghost" type="button" id="back" hidden>Back</button>
+        <button class="btn btn-primary" type="submit" id="next">Next</button>
+      </div>
+    </div>
+  </form>
+
+  <section class="result" id="result" hidden aria-live="polite">
+    <div class="result-top">
+      <div class="gauge">
+        <svg width="180" height="180" viewBox="0 0 180 180" aria-hidden="true">
+          <circle cx="90" cy="90" r="76" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/>
+          <circle class="meter" id="meter" cx="90" cy="90" r="76" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="477.5"/>
+        </svg>
+        <div class="gauge-val"><div><strong id="score">0%</strong><small>approval score</small></div></div>
+      </div>
       <div>
-        <a class="crumb" href="/">← Back to home</a>
-        <h1>New assessment</h1>
-        <p class="sub">Enter the application details. All amounts use the same units as the training data.</p>
-      </div>
-      <div class="progress" aria-hidden="true">
-        <span id="p1"><i>1</i>Income</span><hr>
-        <span id="p2"><i>2</i>Loan</span><hr>
-        <span id="p3"><i>3</i>Result</span>
+        <p class="label-sm" id="for">Assessment result</p>
+        <div class="verdict" id="verdict"><i></i><span id="decision"></span></div>
+        <p id="summary"></p>
       </div>
     </div>
-
-    <div class="grid">
-      <form id="application" novalidate>
-        <section class="group" aria-labelledby="g1">
-          <div class="group-head"><span class="step">01</span><h2 id="g1">Income</h2></div>
-          <div class="fields">
-            <label class="field"><span>Applicant income</span>
-              <div class="input"><input name="Applicant_Income" type="number" inputmode="decimal" min="0" step="any" placeholder="5000" required><span class="suffix">/ month</span></div></label>
-            <label class="field"><span>Co-applicant income <span class="hint">(optional)</span></span>
-              <div class="input"><input name="Coapplicant_Income" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><span class="suffix">/ month</span></div></label>
-          </div>
-        </section>
-
-        <section class="group" aria-labelledby="g2">
-          <div class="group-head"><span class="step">02</span><h2 id="g2">Loan</h2></div>
-          <div class="fields">
-            <label class="field"><span>Loan amount</span>
-              <div class="input"><input name="Loan_Amount" type="number" inputmode="decimal" min="1" step="any" placeholder="150" required><span class="suffix">thousand</span></div></label>
-            <label class="field"><span>Repayment term</span>
-              <div class="input"><select name="Loan_Amount_Term">
-                <option value="60">5 years</option><option value="120">10 years</option><option value="180">15 years</option>
-                <option value="240">20 years</option><option value="300">25 years</option><option value="360" selected>30 years</option>
-                <option value="480">40 years</option></select></div></label>
-            <fieldset class="seg full"><legend>Credit history meets guidelines</legend>
-              <label><input type="radio" name="Credit_History" value="1" checked><span>Yes</span></label>
-              <label><input type="radio" name="Credit_History" value="0"><span>No</span></label>
-            </fieldset>
-          </div>
-        </section>
-
-        <section class="group" aria-labelledby="g3">
-          <div class="group-head"><span class="step">03</span><h2 id="g3">Applicant profile</h2></div>
-          <div class="fields">
-            <fieldset class="seg full"><legend>Dependents</legend>
-              <label><input type="radio" name="Dependents" value="0" checked><span>0</span></label>
-              <label><input type="radio" name="Dependents" value="1"><span>1</span></label>
-              <label><input type="radio" name="Dependents" value="2"><span>2</span></label>
-              <label><input type="radio" name="Dependents" value="3"><span>3+</span></label>
-            </fieldset>
-            <fieldset class="seg full"><legend>Education</legend>
-              <label><input type="radio" name="Education" value="Graduate" checked><span>Graduate</span></label>
-              <label><input type="radio" name="Education" value="Not Graduate"><span>Not graduate</span></label>
-            </fieldset>
-            <fieldset class="seg full"><legend>Employment</legend>
-              <label><input type="radio" name="Self_Employed" value="No" checked><span>Salaried</span></label>
-              <label><input type="radio" name="Self_Employed" value="Yes"><span>Self-employed</span></label>
-            </fieldset>
-            <fieldset class="seg full"><legend>Property area</legend>
-              <label><input type="radio" name="Property_Area" value="Urban" checked><span>Urban</span></label>
-              <label><input type="radio" name="Property_Area" value="Semiurban"><span>Semi-urban</span></label>
-              <label><input type="radio" name="Property_Area" value="Rural"><span>Rural</span></label>
-            </fieldset>
-          </div>
-        </section>
-
-        <div class="actions">
-          <button class="btn btn-primary" type="submit"><span class="spinner" aria-hidden="true"></span><span class="btn-text">Check eligibility</span></button>
-          <button class="btn btn-ghost" type="reset">Clear</button>
-        </div>
-        <p class="error" id="error" role="alert"></p>
-      </form>
-
-      <aside aria-live="polite">
-        <div class="empty" id="empty">
-          <p class="label-sm">Result</p>
-          <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <circle cx="60" cy="60" r="48" stroke="rgba(255,255,255,.1)" stroke-width="12"/>
-            <path d="M60 12a48 48 0 0 1 41.6 24" stroke="#e8c27a" stroke-width="12" stroke-linecap="round"/>
-          </svg>
-          <h3>Waiting for an application</h3>
-          <p>Fill in the details and select <strong>Check eligibility</strong> to see the decision here.</p>
-        </div>
-        <div class="res" id="result" hidden>
-          <p class="label-sm">Approval score</p>
-          <div class="gauge">
-            <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true">
-              <circle cx="110" cy="110" r="94" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>
-              <circle class="meter" id="meter" cx="110" cy="110" r="94" fill="none" stroke-width="14" stroke-linecap="round"
-                stroke-dasharray="590.6" stroke-dashoffset="590.6"/>
-            </svg>
-            <div class="gauge-val"><div><strong id="score">0%</strong><small>likelihood of approval</small></div></div>
-          </div>
-          <div class="verdict" id="verdict"><i></i><span id="decision"></span></div>
-          <p class="summary" id="summary"></p>
-          <div class="models">
-            <div class="model"><div><span>Naive Bayes</span><b id="nb-val"></b></div><div class="bar"><div id="nb-bar"></div></div></div>
-            <div class="model"><div><span>Decision Tree</span><b id="dt-val"></b></div><div class="bar"><div id="dt-bar"></div></div></div>
-          </div>
-          <p class="note">The approval score is the average of both models. A score of 50% or above is likely approved. Predictions are based on historical decisions and support, not replace, a lender's review.</p>
-        </div>
-      </aside>
+    <div class="result-grid">
+      <div>
+        <p class="label-sm">Model scores</p>
+        <div class="row"><span>Naive Bayes</span><b id="nb-val"></b></div><div class="bar"><div id="nb-bar"></div></div>
+        <div class="row"><span>Decision Tree</span><b id="dt-val"></b></div><div class="bar"><div id="dt-bar"></div></div>
+        <p class="muted-note">Average of both. 50% or higher is likely approved.</p>
+      </div>
+      <div>
+        <p class="label-sm">Affordability</p>
+        <div class="row"><span>Combined monthly income</span><b id="income"></b></div>
+        <div class="row"><span>Estimated new EMI</span><b id="emi"></b></div>
+        <div class="row"><span>Repayments to income</span><b id="dti"></b></div>
+        <p class="muted-note" id="afford-note"></p>
+      </div>
     </div>
-  </main>
-
-  <footer class="site"><span>LoanRisk</span><span>Naive Bayes · Decision Tree · scikit-learn</span></footer>
+    <div class="result-foot">
+      <span>Based on historical lending decisions. Supports, not replaces, a lender's review.</span>
+      <div class="btns">
+        <button class="btn btn-ghost btn-sm" type="button" id="edit">Edit details</button>
+        <button class="btn btn-primary btn-sm" type="button" id="restart">New assessment</button>
+      </div>
+    </div>
+  </section>
+</main>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
 const form = $('application');
-const submit = form.querySelector('.btn-primary');
-const CIRC = 590.6;
-const NUMERIC = ['Applicant_Income','Coapplicant_Income','Loan_Amount','Loan_Amount_Term','Dependents','Credit_History'];
-const REQUIRED = ['Applicant_Income','Loan_Amount'];
+const panels = [...form.querySelectorAll('[data-panel]')];
+const steps = [...form.querySelectorAll('[data-step]')];
+const LAST = panels.length - 1;
+const CIRC = 477.5;
+const MODEL_FIELDS = ['Dependents','Applicant_Income','Coapplicant_Income','Loan_Amount','Loan_Amount_Term','Credit_History','Education','Self_Employed','Property_Area'];
+const NUMERIC = new Set(['Dependents','Applicant_Income','Coapplicant_Income','Loan_Amount','Loan_Amount_Term','Credit_History']);
 const pct = v => Math.round(v * 100) + '%';
+const num = v => Number(v).toLocaleString(undefined, {maximumFractionDigits: 0});
+let step = 0;
 
-function updateProgress(done) {
-  $('p1').classList.toggle('done', form.elements.Applicant_Income.value.trim() !== '');
-  $('p2').classList.toggle('done', form.elements.Loan_Amount.value.trim() !== '');
-  $('p3').classList.toggle('done', done);
+function show(index, focus = true) {
+  step = index;
+  panels.forEach((panel, i) => { panel.hidden = i !== index; });
+  steps.forEach((item, i) => {
+    item.classList.toggle('active', i === index);
+    item.classList.toggle('done', i < index);
+  });
+  $('count').textContent = `Step ${index + 1} of ${panels.length}`;
+  $('back').hidden = index === 0;
+  $('next').textContent = index === LAST ? 'Check eligibility' : 'Next';
+  $('error').textContent = '';
+  if (index === LAST) buildReview();
+  const first = panels[index].querySelector('input:not([type=radio]),select');
+  if (focus && first && index !== LAST) first.focus({preventScroll: true});
 }
 
-function collect() {
-  const data = Object.fromEntries(new FormData(form));
-  let valid = true;
-  for (const name of ['Applicant_Income','Coapplicant_Income','Loan_Amount']) {
-    const el = form.elements[name];
+function validStep(index) {
+  let ok = true;
+  for (const el of panels[index].querySelectorAll('input[type=number]')) {
     const value = el.value.trim();
-    const bad = (REQUIRED.includes(name) && value === '') || (value !== '' && (Number(value) < 0 || !isFinite(value)))
-      || (name === 'Loan_Amount' && value !== '' && Number(value) <= 0);
+    const n = Number(value);
+    const bad = (el.hasAttribute('data-required') && value === '')
+      || (value !== '' && (!isFinite(n) || n < 0 || (el.max && n > Number(el.max))))
+      || (el.name === 'Loan_Amount' && value !== '' && n <= 0);
     el.closest('.input').classList.toggle('invalid', bad);
-    if (bad) valid = false;
+    if (bad) ok = false;
   }
-  if (!valid) return null;
-  if (data.Coapplicant_Income === '') data.Coapplicant_Income = 0;
-  for (const key of NUMERIC) data[key] = Number(data[key]);
-  if (data.Applicant_Income + data.Coapplicant_Income <= 0) return null;
+  if (ok && index === 1) {
+    const total = Number(form.elements.Applicant_Income.value) + Number(form.elements.Coapplicant_Income.value || 0);
+    if (total <= 0) { form.elements.Applicant_Income.closest('.input').classList.add('invalid'); ok = false; }
+  }
+  if (!ok) $('error').textContent = 'Please check the highlighted fields.';
+  return ok;
+}
+
+const val = name => form.elements[name].value;
+const checkedLabel = name => form.querySelector(`[name="${name}"]:checked`).nextElementSibling.textContent;
+const selectedText = name => form.elements[name].selectedOptions[0].textContent;
+
+function buildReview() {
+  const groups = [
+    ['Applicant', 0, [['Name', val('Name') || '—'], ['Phone', val('Phone') || '—'], ['Dependents', checkedLabel('Dependents')],
+      ['Education', checkedLabel('Education')], ['Employment', checkedLabel('Self_Employed')], ['Property area', checkedLabel('Property_Area')]]],
+    ['Income', 1, [['Applicant income', num(val('Applicant_Income')) + ' / month'],
+      ['Co-applicant income', num(val('Coapplicant_Income') || 0) + ' / month'], ['Existing repayments', num(val('Existing_EMI') || 0) + ' / month']]],
+    ['Loan', 2, [['Purpose', val('Purpose') || '—'], ['Amount', num(val('Loan_Amount')) + ' thousand'], ['Term', selectedText('Loan_Amount_Term')],
+      ['Interest rate', val('Interest_Rate') ? val('Interest_Rate') + '%' : '—'], ['Credit history meets guidelines', checkedLabel('Credit_History')]]],
+  ];
+  $('review').replaceChildren(...groups.map(([title, index, rows]) => {
+    const section = document.createElement('section');
+    const head = document.createElement('header');
+    const name = document.createElement('span');
+    name.textContent = title;
+    const edit = document.createElement('button');
+    edit.type = 'button';
+    edit.textContent = 'Edit';
+    edit.addEventListener('click', () => show(index));
+    head.append(name, edit);
+    const list = document.createElement('dl');
+    for (const [label, value] of rows) {
+      const dt = document.createElement('dt'); dt.textContent = label;
+      const dd = document.createElement('dd'); dd.textContent = value;
+      list.append(dt, dd);
+    }
+    section.append(head, list);
+    return section;
+  }));
+}
+
+function payload() {
+  const data = {};
+  for (const name of MODEL_FIELDS) {
+    const el = form.elements[name];
+    const value = el instanceof RadioNodeList ? el.value : el.value.trim();
+    data[name] = NUMERIC.has(name) ? Number(value || 0) : value;
+  }
   return data;
 }
 
-function render(result) {
+function affordability(data) {
+  const income = data.Applicant_Income + data.Coapplicant_Income;
+  const existing = Number(val('Existing_EMI') || 0);
+  const rate = val('Interest_Rate') === '' ? null : Number(val('Interest_Rate')) / 1200;
+  const months = data.Loan_Amount_Term;
+  const principal = data.Loan_Amount * 1000;
+  let emi = null;
+  if (rate !== null) emi = rate === 0 ? principal / months : principal * rate * (1 + rate) ** months / ((1 + rate) ** months - 1);
+  $('income').textContent = num(income);
+  $('emi').textContent = emi === null ? '—' : num(emi);
+  $('dti').textContent = emi === null ? (existing ? pct(existing / income) + ' now' : '—') : pct((emi + existing) / income);
+  $('afford-note').textContent = emi === null
+    ? 'Add an interest rate to estimate the new monthly repayment.'
+    : 'Estimate only. Not used by the models.';
+}
+
+function render(result, data) {
   const approved = result.decision === 'Approved';
-  $('empty').hidden = true;
-  $('result').hidden = false;
+  const name = val('Name').trim();
+  const purpose = val('Purpose');
+  $('for').textContent = name ? `Assessment for ${name}` : 'Assessment result';
   $('meter').style.stroke = approved ? '#5fd3a0' : '#ff8a73';
+  $('meter').style.strokeDashoffset = CIRC;
   $('score').textContent = pct(result.approval_score);
   $('decision').textContent = approved ? 'Likely to be approved' : 'Unlikely to be approved';
   $('verdict').className = 'verdict ' + (approved ? 'ok' : 'no');
+  const loan = purpose ? `${purpose.toLowerCase()} loan` : 'loan';
   $('summary').textContent = approved
-    ? 'This application matches the profile of historically approved loans.'
-    : 'This application matches the profile of historically declined loans.';
+    ? `This ${loan} application matches the profile of historically approved applications.`
+    : `This ${loan} application matches the profile of historically declined applications.`;
   $('nb-val').textContent = pct(result.models.naive_bayes);
   $('dt-val').textContent = pct(result.models.decision_tree);
-  requestAnimationFrame(() => {
+  $('nb-bar').style.width = $('dt-bar').style.width = '0';
+  affordability(data);
+  form.hidden = true;
+  $('result').hidden = false;
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  requestAnimationFrame(() => requestAnimationFrame(() => {
     $('meter').style.strokeDashoffset = CIRC * (1 - result.approval_score);
     $('nb-bar').style.width = pct(result.models.naive_bayes);
     $('dt-bar').style.width = pct(result.models.decision_tree);
-  });
-  updateProgress(true);
+  }));
 }
 
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  $('error').textContent = '';
-  const data = collect();
-  if (!data) { $('error').textContent = 'Please check the highlighted fields. Income and loan amount must be positive numbers.'; return; }
-  submit.setAttribute('aria-busy', 'true');
-  submit.disabled = true;
-  submit.querySelector('.btn-text').textContent = 'Checking…';
+async function evaluate() {
+  const button = $('next');
+  const data = payload();
+  button.disabled = true;
+  button.textContent = 'Checking…';
   try {
     const response = await fetch('/api/evaluate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
     const body = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(body.error || 'Something went wrong. Please try again.');
-    render(body);
-    if (window.innerWidth < 920) document.querySelector('aside').scrollIntoView({behavior:'smooth', block:'start'});
+    render(body, data);
   } catch (error) {
     $('error').textContent = error instanceof TypeError ? 'Could not reach the server. Check your connection and try again.' : error.message;
   } finally {
-    submit.removeAttribute('aria-busy');
-    submit.disabled = false;
-    submit.querySelector('.btn-text').textContent = 'Check eligibility';
+    button.disabled = false;
+    button.textContent = 'Check eligibility';
   }
-});
+}
 
-form.addEventListener('reset', () => {
-  $('error').textContent = '';
-  form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (step < LAST) { if (validStep(step)) show(step + 1); }
+  else evaluate();
+});
+$('back').addEventListener('click', () => show(step - 1));
+form.addEventListener('input', event => event.target.closest('.input')?.classList.remove('invalid'));
+$('edit').addEventListener('click', () => { $('result').hidden = true; form.hidden = false; show(LAST); });
+$('restart').addEventListener('click', () => {
+  form.reset();
   $('result').hidden = true;
-  $('empty').hidden = false;
-  $('meter').style.strokeDashoffset = CIRC;
-  setTimeout(() => updateProgress(false));
+  form.hidden = false;
+  show(0);
 });
-form.addEventListener('input', event => {
-  event.target.closest('.input')?.classList.remove('invalid');
-  updateProgress(!$('result').hidden);
-});
+show(0, false);
 </script>
 </body>
 </html>
