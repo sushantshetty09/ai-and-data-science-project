@@ -9,6 +9,14 @@ import joblib
 from main import DATA, OUTPUT, ROOT, Application, predict, train
 
 MAX_BODY_BYTES = 8192
+HTML = "text/html; charset=utf-8"
+PAGES = {
+    "/": ("index.html", HTML),
+    "/app": ("app.html", HTML),
+    "/styles.css": ("styles.css", "text/css; charset=utf-8"),
+    "/logo.svg": ("logo.svg", "image/svg+xml"),
+    "/favicon.ico": ("logo.svg", "image/svg+xml"),
+}
 SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
@@ -49,10 +57,12 @@ class Handler(BaseHTTPRequestHandler):
         self.send_body(status, json.dumps(payload, allow_nan=False).encode(), "application/json")
 
     def do_GET(self):
-        if self.path == "/health":
+        path = self.path.split("?", 1)[0]
+        if path == "/health":
             self.send_json(200, {"status": "ok"})
-        elif self.path == "/":
-            self.send_body(200, (ROOT / "ui/index.html").read_bytes(), "text/html; charset=utf-8")
+        elif path in PAGES:
+            file_name, content_type = PAGES[path]
+            self.send_body(200, (ROOT / "ui" / file_name).read_bytes(), content_type)
         else:
             self.send_json(404, {"error": "Not found"})
 

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check eligibility · LoanRisk</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+body{background:radial-gradient(1100px 480px at 90% -10%,#e5eee4 0,transparent 60%),var(--paper)}
+.page-head{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:26px 0 30px;flex-wrap:wrap}
+.crumb{font-size:.86rem;color:var(--ink-soft);text-decoration:none;display:inline-flex;gap:6px;margin-bottom:14px}
+.crumb:hover{color:var(--ink)}
+h1{font:650 clamp(2rem,1.3rem + 2.4vw,3rem)/1.05 var(--display);letter-spacing:-.03em;margin:0}
+h1 em{font-style:italic;font-weight:500;color:var(--brand-2)}
+.progress{display:flex;gap:8px;align-items:center;font-size:.85rem;color:var(--ink-soft)}
+.progress span{display:flex;align-items:center;gap:8px}
+.progress i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.78rem;font-weight:600;
+  border:1.5px solid var(--line);background:var(--card);transition:all .3s var(--ease)}
+.progress span.done i{background:var(--brand);border-color:var(--brand);color:#fff}
+.progress hr{width:22px;border:0;border-top:1.5px solid var(--line);margin:0}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:70px}
+form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:8px 32px 30px;
+  box-shadow:0 1px 0 #fff inset,0 24px 50px -36px rgba(15,33,29,.4)}
+section.group{padding:24px 0;border-bottom:1px dashed var(--line)}
+section.group:last-of-type{border-bottom:0}
+.group-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.step{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#f0ebdd;color:#8a6424;font-size:.8rem;font-weight:600}
+h2{font:600 1.15rem var(--display);margin:0;letter-spacing:-.01em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+.field{min-width:0}
+.field>span{display:block;font-size:.86rem;font-weight:500;margin-bottom:7px}
+.hint{font-weight:400;color:var(--ink-soft)}
+.input{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:var(--radius);background:#fff;
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.input:hover{border-color:#c9d0c8}
+.input:focus-within{border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(22,104,79,.12)}
+.input.invalid{border-color:var(--bad);box-shadow:0 0 0 4px rgba(179,65,46,.1)}
+.input input,.input select{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 1rem var(--sans);
+  color:var(--ink);padding:13px 14px;font-variant-numeric:tabular-nums;appearance:none}
+.input select{cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234a5e58' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.suffix{padding-right:14px;color:var(--ink-soft);font-size:.84rem;white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0}
+.seg legend{font-size:.86rem;font-weight:500;margin-bottom:8px;padding:0}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:block;padding:9px 16px;border:1.5px solid var(--line);border-radius:99px;font-size:.92rem;font-weight:500;
+  background:#fff;transition:all .18s var(--ease);cursor:pointer}
+.seg label:hover span{border-color:#b9c4bc}
+.seg input:checked+span{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 14px -8px rgba(15,76,58,.8)}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.actions{display:flex;gap:12px;margin-top:10px}
+.actions .btn-primary{flex:1;border-radius:var(--radius);padding:16px}
+.actions .btn-ghost{border-radius:var(--radius)}
+.btn[aria-busy=true]{opacity:.8;cursor:progress}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none}
+.btn[aria-busy=true] .spinner{display:block}
+.error{color:var(--bad);font-size:.9rem;margin:12px 0 0;min-height:1.2em}
+
+aside{position:sticky;top:24px;background:var(--deep);color:#eef3ef;border-radius:var(--radius-lg);padding:32px;overflow:hidden;isolation:isolate;
+  box-shadow:0 30px 60px -30px rgba(10,42,33,.7)}
+aside::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(380px 260px at 100% 0,rgba(22,104,79,.8),transparent 70%),radial-gradient(300px 220px at 0 100%,rgba(185,138,62,.22),transparent 70%)}
+.label-sm{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:#9fb6ac;font-weight:600;margin:0 0 6px}
+.empty{text-align:center;padding:30px 6px 10px}
+.empty svg{display:block;margin:6px auto 22px}
+.empty h3,.res h3{font:600 1.4rem var(--display);margin:0 0 8px;letter-spacing:-.015em}
+.empty p{color:#b9cbc3;margin:0 auto;max-width:290px;font-size:.95rem}
+.res[hidden],.empty[hidden]{display:none}
+.res{animation:rise .5s var(--ease)}
+.gauge{position:relative;width:220px;height:220px;margin:18px auto 20px}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .meter{transition:stroke-dashoffset 1.1s var(--ease),stroke .3s}
+.gauge-val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.gauge-val strong{display:block;font:650 3.4rem/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.gauge-val small{color:#9fb6ac;font-size:.8rem}
+.verdict{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 12px;padding:10px 20px;border-radius:99px;font-weight:600;width:max-content}
+.verdict.ok{background:rgba(95,211,160,.14);color:#7fe0b4}
+.verdict.no{background:rgba(255,138,115,.14);color:#ff9d88}
+.verdict i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px rgba(255,255,255,.06)}
+.summary{color:#b9cbc3;text-align:center;font-size:.94rem;margin:0 0 26px}
+.models{display:grid;gap:12px}
+.model{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 16px}
+.model div:first-child{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:10px}
+.model b{font-variant-numeric:tabular-nums}
+.bar{height:6px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--brass),var(--brass-2));transition:width 1s var(--ease)}
+.note{font-size:.8rem;color:#8fa79c;margin:22px 0 0;line-height:1.5}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:920px){.grid{grid-template-columns:1fr}aside{position:static}.progress{display:none}}
+@media (max-width:560px){form{padding:4px 20px 22px}.fields{grid-template-columns:1fr}aside{padding:26px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a class="logo" href="/" aria-label="LoanRisk home">
+      <img src="/logo.svg" alt="" width="38" height="38">
+      <span class="logo-text"><b>Loan<span>Risk</span></b><small>Evaluation</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main"><a href="/">Home</a><a href="/#how">How it works</a></nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <a class="crumb" href="/">← Back to home</a>
+        <h1>New <em>eligibility</em> check</h1>
+      </div>
+      <div class="progress" aria-hidden="true">
+        <span id="p1"><i>1</i>Income</span><hr>
+        <span id="p2"><i>2</i>Loan</span><hr>
+        <span id="p3"><i>3</i>Result</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <form id="application" novalidate>
+        <section class="group" aria-labelledby="g1">
+          <div class="group-head"><span class="step">01</span><h2 id="g1">Income</h2></div>
+          <div class="fields">
+            <label class="field"><span>Applicant income</span>
+              <div class="input"><input name="Applicant_Income" type="number" inputmode="decimal" min="0" step="any" placeholder="5000" required><span class="suffix">/ month</span></div></label>
+            <label class="field"><span>Co-applicant income <span class="hint">(optional)</span></span>
+              <div class="input"><input name="Coapplicant_Income" type="number" inputmode="decimal" min="0" step="any" placeholder="0"><span class="suffix">/ month</span></div></label>
+          </div>
+        </section>
+
+        <section class="group" aria-labelledby="g2">
+          <div class="group-head"><span class="step">02</span><h2 id="g2">Loan</h2></div>
+          <div class="fields">
+            <label class="field"><span>Loan amount</span>
+              <div class="input"><input name="Loan_Amount" type="number" inputmode="decimal" min="1" step="any" placeholder="150" required><span class="suffix">thousand</span></div></label>
+            <label class="field"><span>Repayment term</span>
+              <div class="input"><select name="Loan_Amount_Term">
+                <option value="60">5 years</option><option value="120">10 years</option><option value="180">15 years</option>
+                <option value="240">20 years</option><option value="300">25 years</option><option value="360" selected>30 years</option>
+                <option value="480">40 years</option></select></div></label>
+            <fieldset class="seg full"><legend>Credit history meets guidelines</legend>
+              <label><input type="radio" name="Credit_History" value="1" checked><span>Yes</span></label>
+              <label><input type="radio" name="Credit_History" value="0"><span>No</span></label>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="group" aria-labelledby="g3">
+          <div class="group-head"><span class="step">03</span><h2 id="g3">Applicant profile</h2></div>
+          <div class="fields">
+            <fieldset class="seg full"><legend>Dependents</legend>
+              <label><input type="radio" name="Dependents" value="0" checked><span>0</span></label>
+              <label><input type="radio" name="Dependents" value="1"><span>1</span></label>
+              <label><input type="radio" name="Dependents" value="2"><span>2</span></label>
+              <label><input type="radio" name="Dependents" value="3"><span>3+</span></label>
+            </fieldset>
+            <fieldset class="seg full"><legend>Education</legend>
+              <label><input type="radio" name="Education" value="Graduate" checked><span>Graduate</span></label>
+              <label><input type="radio" name="Education" value="Not Graduate"><span>Not graduate</span></label>
+            </fieldset>
+            <fieldset class="seg full"><legend>Employment</legend>
+              <label><input type="radio" name="Self_Employed" value="No" checked><span>Salaried</span></label>
+              <label><input type="radio" name="Self_Employed" value="Yes"><span>Self-employed</span></label>
+            </fieldset>
+            <fieldset class="seg full"><legend>Property area</legend>
+              <label><input type="radio" name="Property_Area" value="Urban" checked><span>Urban</span></label>
+              <label><input type="radio" name="Property_Area" value="Semiurban"><span>Semi-urban</span></label>
+              <label><input type="radio" name="Property_Area" value="Rural"><span>Rural</span></label>
+            </fieldset>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit"><span class="spinner" aria-hidden="true"></span><span class="btn-text">Check eligibility</span></button>
+          <button class="btn btn-ghost" type="reset">Clear</button>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+
+      <aside aria-live="polite">
+        <div class="empty" id="empty">
+          <p class="label-sm">Result</p>
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <circle cx="60" cy="60" r="48" stroke="rgba(255,255,255,.1)" stroke-width="12"/>
+            <path d="M60 12a48 48 0 0 1 41.6 24" stroke="#e8c27a" stroke-width="12" stroke-linecap="round"/>
+          </svg>
+          <h3>Waiting for an application</h3>
+          <p>Fill in the details and select <strong>Check eligibility</strong> to see the decision here.</p>
+        </div>
+        <div class="res" id="result" hidden>
+          <p class="label-sm">Approval score</p>
+          <div class="gauge">
+            <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true">
+              <circle cx="110" cy="110" r="94" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14"/>
+              <circle class="meter" id="meter" cx="110" cy="110" r="94" fill="none" stroke-width="14" stroke-linecap="round"
+                stroke-dasharray="590.6" stroke-dashoffset="590.6"/>
+            </svg>
+            <div class="gauge-val"><div><strong id="score">0%</strong><small>likelihood of approval</small></div></div>
+          </div>
+          <div class="verdict" id="verdict"><i></i><span id="decision"></span></div>
+          <p class="summary" id="summary"></p>
+          <div class="models">
+            <div class="model"><div><span>Naive Bayes</span><b id="nb-val"></b></div><div class="bar"><div id="nb-bar"></div></div></div>
+            <div class="model"><div><span>Decision Tree</span><b id="dt-val"></b></div><div class="bar"><div id="dt-bar"></div></div></div>
+          </div>
+          <p class="note">The approval score is the average of both models. A score of 50% or above is likely approved. Predictions are based on historical decisions and support, not replace, a lender's review.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site"><span>© LoanRisk Evaluation</span><span>Machine learning loan eligibility assessment</span></footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const form = $('application');
+const submit = form.querySelector('.btn-primary');
+const CIRC = 590.6;
+const NUMERIC = ['Applicant_Income','Coapplicant_Income','Loan_Amount','Loan_Amount_Term','Dependents','Credit_History'];
+const REQUIRED = ['Applicant_Income','Loan_Amount'];
+const pct = v => Math.round(v * 100) + '%';
+
+function updateProgress(done) {
+  $('p1').classList.toggle('done', form.elements.Applicant_Income.value.trim() !== '');
+  $('p2').classList.toggle('done', form.elements.Loan_Amount.value.trim() !== '');
+  $('p3').classList.toggle('done', done);
+}
+
+function collect() {
+  const data = Object.fromEntries(new FormData(form));
+  let valid = true;
+  for (const name of ['Applicant_Income','Coapplicant_Income','Loan_Amount']) {
+    const el = form.elements[name];
+    const value = el.value.trim();
+    const bad = (REQUIRED.includes(name) && value === '') || (value !== '' && (Number(value) < 0 || !isFinite(value)))
+      || (name === 'Loan_Amount' && value !== '' && Number(value) <= 0);
+    el.closest('.input').classList.toggle('invalid', bad);
+    if (bad) valid = false;
+  }
+  if (!valid) return null;
+  if (data.Coapplicant_Income === '') data.Coapplicant_Income = 0;
+  for (const key of NUMERIC) data[key] = Number(data[key]);
+  if (data.Applicant_Income + data.Coapplicant_Income <= 0) return null;
+  return data;
+}
+
+function render(result) {
+  const approved = result.decision === 'Approved';
+  $('empty').hidden = true;
+  $('result').hidden = false;
+  $('meter').style.stroke = approved ? '#5fd3a0' : '#ff8a73';
+  $('score').textContent = pct(result.approval_score);
+  $('decision').textContent = approved ? 'Likely to be approved' : 'Unlikely to be approved';
+  $('verdict').className = 'verdict ' + (approved ? 'ok' : 'no');
+  $('summary').textContent = approved
+    ? 'This application matches the profile of historically approved loans.'
+    : 'This application matches the profile of historically declined loans.';
+  $('nb-val').textContent = pct(result.models.naive_bayes);
+  $('dt-val').textContent = pct(result.models.decision_tree);
+  requestAnimationFrame(() => {
+    $('meter').style.strokeDashoffset = CIRC * (1 - result.approval_score);
+    $('nb-bar').style.width = pct(result.models.naive_bayes);
+    $('dt-bar').style.width = pct(result.models.decision_tree);
+  });
+  updateProgress(true);
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  $('error').textContent = '';
+  const data = collect();
+  if (!data) { $('error').textContent = 'Please check the highlighted fields. Income and loan amount must be positive numbers.'; return; }
+  submit.setAttribute('aria-busy', 'true');
+  submit.disabled = true;
+  submit.querySelector('.btn-text').textContent = 'Checking…';
+  try {
+    const response = await fetch('/api/evaluate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.error || 'Something went wrong. Please try again.');
+    render(body);
+    if (window.innerWidth < 920) document.querySelector('aside').scrollIntoView({behavior:'smooth', block:'start'});
+  } catch (error) {
+    $('error').textContent = error instanceof TypeError ? 'Could not reach the server. Check your connection and try again.' : error.message;
+  } finally {
+    submit.removeAttribute('aria-busy');
+    submit.disabled = false;
+    submit.querySelector('.btn-text').textContent = 'Check eligibility';
+  }
+});
+
+form.addEventListener('reset', () => {
+  $('error').textContent = '';
+  form.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+  $('result').hidden = true;
+  $('empty').hidden = false;
+  $('meter').style.strokeDashoffset = CIRC;
+  setTimeout(() => updateProgress(false));
+});
+form.addEventListener('input', event => {
+  event.target.closest('.input')?.classList.remove('invalid');
+  updateProgress(!$('result').hidden);
+});
+</script>
+</body>
+</html>
