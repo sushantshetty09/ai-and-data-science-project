@@ -21,6 +21,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier, export_text
 
 from analysis import explore
+from final_review import generate_review
 from eligibility import Application, BASE_NUMERIC, CATEGORIES, NUMERIC, UtilityAgent, features
 
 
@@ -142,6 +143,7 @@ def train(path, output):
     tree_text = export_text(tree, feature_names=list(transform.get_feature_names_out()), decimals=4)
     (output / "decision_tree.txt").write_text(tree_text, encoding="utf-8")
     quality, counts, credit, numeric = explore(raw, data, output)
+    generate_review(output)
     lines = [
         "# Review 2 run summary", "",
         f"- Input SHA-256: `{sha256(path.read_bytes()).hexdigest()}`",

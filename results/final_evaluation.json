@@ -1,0 +1,31 @@
+{
+  "holdout_count": 123,
+  "approaches": [
+    {
+      "name": "Majority baseline",
+      "accuracy": 0.6910569105691057,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5
+    },
+    {
+      "name": "Naive Bayes",
+      "accuracy": 0.7723577235772358,
+      "balanced_accuracy": 0.6897832817337461,
+      "roc_auc": 0.7622291021671828
+    },
+    {
+      "name": "Decision Tree",
+      "accuracy": 0.8292682926829268,
+      "balanced_accuracy": 0.760061919504644,
+      "roc_auc": 0.7208978328173374
+    },
+    {
+      "name": "Combined agent",
+      "accuracy": 0.7886178861788617,
+      "balanced_accuracy": 0.7088235294117646,
+      "roc_auc": 0.7331269349845201
+    }
+  ],
+  "false_approvals": 19,
+  "false_rejections": 7
+}

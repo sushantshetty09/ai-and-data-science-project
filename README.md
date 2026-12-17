@@ -1,8 +1,22 @@
-# Financial Loan Risk Evaluation System · Review 2
+# Financial Loan Risk Evaluation System · Final project
 
 This college project predicts the historical loan status in the supplied 614-row dataset and demonstrates how a utility agent combines Gaussian Naive Bayes and Decision Tree outputs to predict eligibility, explain the result, and assign a Low, Medium, or High review indication. A reproducible pipeline prepares the data, compares classifiers, evaluates the selected model and generates exploratory analysis.
 
-## Run the project
+For final testing, evaluation and the presentation walkthrough, see [Review 3](REVIEW_3.md).
+
+## Open the browser UI
+
+On Windows, double-click `Run_UI.bat`, or run `python src/web.py` with Python 3.12 and the requirements installed. Open http://127.0.0.1:8765, enter the applicant's details and click **Check eligibility**. The page shows the decision, the combined approval score and each model's score.
+
+API: `POST /api/evaluate` with the application JSON (see `examples/application.json`). `GET /health` returns `{"status": "ok"}`.
+
+## Deploy on Render
+
+1. Push this repository to GitHub.
+2. In Render, choose **New → Blueprint** and select the repository. `render.yaml` creates a Python web service.
+3. Render runs `pip install -r requirements.txt`, then `python src/web.py`. The server binds to `0.0.0.0` on Render's `PORT` and uses `/health` as its health check.
+
+## Run the project from the terminal
 
 Extract the ZIP, open a terminal in the extracted folder containing this README, and use Python 3.12. On Windows with the Python launcher installed, run:
 
