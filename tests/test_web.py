@@ -43,7 +43,7 @@ class WebTests(unittest.TestCase):
             return json.load(response)
 
     def test_page_and_health(self):
-        self.assertIn(b"Start an evaluation", self.get("/"))
+        self.assertIn(b"Start an assessment", self.get("/"))
         self.assertIn(b"Check eligibility", self.get("/app"))
         self.assertIn(b"<svg", self.get("/logo.svg"))
         self.assertIn(b"--brand", self.get("/styles.css"))
