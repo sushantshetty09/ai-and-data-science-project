@@ -58,7 +58,8 @@ class WebTests(unittest.TestCase):
             with self.subTest(case=name):
                 result = self.evaluate(CASES[name])
                 self.assertEqual(result["decision"], label)
-                self.assertEqual(set(result), {"decision", "approval_score", "models"})
+                self.assertEqual(set(result), {"decision", "approval_score", "models", "saved"})
+                self.assertFalse(result["saved"])
                 self.assertAlmostEqual(result["approval_score"], sum(result["models"].values()) / 2)
 
     def test_invalid_application_returns_actionable_error(self):

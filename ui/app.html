@@ -59,6 +59,8 @@ h1{font:600 clamp(1.6rem,1.3rem + 1.2vw,2rem)/1.2 var(--sans);letter-spacing:-.0
 .review dt,.review dd{padding:6px 0;font-size:.9rem;margin:0}
 .review dt{color:var(--ink-soft)}
 .review dd{text-align:right;font-family:var(--mono);font-size:.86rem}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:.9rem;color:var(--ink-soft);cursor:pointer}
+.consent input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--brand)}
 
 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px;border-top:1px solid var(--line);background:#fbfcfb;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
 .foot .count{font:500 .8rem var(--mono);color:var(--muted)}
@@ -205,6 +207,8 @@ h1{font:600 clamp(1.6rem,1.3rem + 1.2vw,2rem)/1.2 var(--sans);letter-spacing:-.0
       <h2>Review and submit</h2>
       <p class="desc">Check the details before running the assessment.</p>
       <div class="review" id="review"></div>
+      <label class="consent"><input type="checkbox" name="Consent">
+        <span>Save my name, phone and other optional details with this assessment. If unticked, only the loan figures and the result are stored.</span></label>
     </div>
 
     <p class="error panel" id="error" role="alert" style="padding-top:0;padding-bottom:0"></p>
@@ -351,6 +355,14 @@ function payload() {
   return data;
 }
 
+function details() {
+  const optionalNumber = name => val(name).trim() === '' ? null : Number(val(name));
+  return {
+    name: val('Name').trim(), phone: val('Phone').trim(), purpose: val('Purpose'),
+    existing_emi: optionalNumber('Existing_EMI'), interest_rate: optionalNumber('Interest_Rate'),
+  };
+}
+
 function affordability(data) {
   const income = data.Applicant_Income + data.Coapplicant_Income;
   const existing = Number(val('Existing_EMI') || 0);
@@ -401,7 +413,7 @@ async function evaluate() {
   button.disabled = true;
   button.textContent = 'Checking…';
   try {
-    const response = await fetch('/api/evaluate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+    const response = await fetch('/api/evaluate', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...data, details: details(), consent: form.elements.Consent.checked})});
     const body = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(body.error || 'Something went wrong. Please try again.');
     render(body, data);

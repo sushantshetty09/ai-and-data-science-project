@@ -15,6 +15,11 @@ API: `POST /api/evaluate` with the application JSON (see `examples/application.j
 1. Push this repository to GitHub.
 2. In Render, choose **New → Blueprint** and select the repository. `render.yaml` creates a Python web service.
 3. Render runs `pip install -r requirements.txt`, then `python src/web.py`. The server binds to `0.0.0.0` on Render's `PORT` and uses `/health` as its health check.
+4. When Render asks for `DATABASE_URL`, paste the **pooled** connection string from the Neon console (Connect → Pooled connection). The service runs in Render's Ohio region, next to the Neon database in AWS us-east-2.
+
+## Saved assessments (Neon Postgres)
+
+When `DATABASE_URL` is set, every assessment is saved to the `assessments` table, created automatically on startup. Locally the server reads it from `.env.local`, which `neon deploy` or `neon env pull` writes and git ignores. Each row holds the nine model inputs, the decision and scores, and the optional name, phone, purpose, existing repayments and interest rate only when the applicant ticks the consent box. Without `DATABASE_URL` the app works the same and saves nothing. View the data in the Neon console under Tables.
 
 ## Run the project from the terminal
 
